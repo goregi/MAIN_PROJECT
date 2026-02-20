@@ -12,6 +12,7 @@ public class SIGN_OUT {
 	
 	@FindBy(xpath = "//a[text()='Sign Out']") WebElement signout;
 	@FindBy(xpath = "//i[@class='bi bi-person-circle']") WebElement acc_option;
+	@FindBy(xpath = "//a[text()='Sign In']") WebElement Si_In;
 	
 	
 public SIGN_OUT (WebDriver driver) { //Constructor
@@ -21,6 +22,11 @@ public SIGN_OUT (WebDriver driver) { //Constructor
 		
 	}
 
+public WebElement button_signin () {
+	
+	return Si_In;
+}
+
 public void logout() {
 	
 	acc_option.click();
@@ -28,8 +34,9 @@ public void logout() {
 	act.moveToElement(signout);
 	act.build().perform();
 	signout.click();
-	System.out.println("You’ve logged out successfully");
-	
 }
 
+
 }
+
+

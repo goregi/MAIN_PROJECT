@@ -17,6 +17,7 @@ public class MY_ACCOUNT {
 	@FindBy(xpath = "//a[text()='My Account']") WebElement my_account;
 	@FindBy(xpath = "//select[@name='favouriteCategoryId']") WebElement favourite_category;
 	@FindBy(xpath = "//button[text()='Save Account Information']") WebElement Save_acct_information;
+	@FindBy(xpath = "//h3[text()='Account Information']") WebElement myaccountdisplay;
 	@FindBy(xpath = "//a[text()='Sign Out']") WebElement signout;
 	
 	
@@ -34,7 +35,7 @@ public class MY_ACCOUNT {
 		Actions act = new Actions(driver);
 		
 		acc_option.click();
-		Thread.sleep(2000);
+		
 		act.moveToElement(my_account);
 		act.build().perform();
 		my_account.click();
@@ -42,10 +43,18 @@ public class MY_ACCOUNT {
 		js.executeScript("window.scrollTo(0,document.body.scrollHeight)");
 		Thread.sleep(1000);
 		Select s= new Select(favourite_category);
+		Thread.sleep(1000);
 		s.selectByVisibleText("Dogs");
 		Save_acct_information.click();
 		js.executeScript("window.scrollTo(document.body.scrollHeight),0");
 		Thread.sleep(1000);
 	}
+	
+	public String display () {
+		
+		return myaccountdisplay.getText();
+	}
+
+
 
 }

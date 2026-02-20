@@ -6,7 +6,10 @@
       <class name="TEST.TEST">
         <methods>
           <include name="Browserclose"/>
+          <include name="MyAccount"/>
+          <include name="Cart"/>
           <include name="setup"/>
+          <include name="SignUp"/>
           <include name="quit"/>
           <include name="SignOut"/>
         </methods>

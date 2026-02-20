@@ -14,6 +14,8 @@ public class SIGN_IN {
 	@FindBy(xpath = "//input[@id='username']//self::input") WebElement Username;
 	@FindBy(xpath = "//input[@type='password']") WebElement Password;
 	@FindBy(xpath = "//button[text()='Login']") WebElement Lgoin;
+	@FindBy(xpath = "//div[@class='text-end pb-2']") WebElement Login_success;
+	
 	
 	
 	public SIGN_IN (WebDriver driver) { //Constructor
@@ -22,7 +24,6 @@ public class SIGN_IN {
 		PageFactory.initElements(driver, this);
 		
 	}
-	
 	
 	public void S_I() {
 		
@@ -44,12 +45,13 @@ public class SIGN_IN {
 
 	public void  login_click() {
 		
-		Lgoin.click();
-		System.out.println("You’ve logged in successfully");
+		Lgoin.click();	
 	
 	}
 	
+	public String msg_read() {
+		return Login_success.getText();
+		
+	}
 	
-	
-
 }

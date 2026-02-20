@@ -17,6 +17,9 @@ public class MY_ORDERS {
 
 		
 		@FindBy(xpath = "//a[text()='My Orders']") WebElement My_orders;
+		@FindBy(xpath = "//h3[text()='My Orders']") WebElement myordersdisplay;
+		
+		
 		
 		public MY_ORDERS (WebDriver driver) { //Constructor
 			
@@ -33,6 +36,11 @@ public class MY_ORDERS {
 			File a =((TakesScreenshot)driver).getScreenshotAs(OutputType.FILE);		
 			org.openqa.selenium.io.FileHandler.copy(a,  new File(".//MyOrders//image.png"));
 			
+		}
+		
+		public String display () {
+			
+			return myordersdisplay.getText();
 		}
 }
 

@@ -1,5 +1,4 @@
 package PAGES;
-import PAGES.SIGN_IN;
 
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
@@ -25,6 +24,8 @@ WebDriverWait wait = new WebDriverWait(driver, java.time.Duration.ofSeconds(10))
 	@FindBy(xpath = "//button[text()='Continue']") WebElement Continue;
 	@FindBy(xpath = "//button[text()='Confirm']") WebElement Confirm_button;
 	@FindBy(xpath = "//p[text()='Thank you, your order has been submitted.']") WebElement order_status;
+	@FindBy(xpath = "//h3[text()='Shopping Cart']") WebElement shoppingcartdisplay;
+	
 		
 	
 	public CART (WebDriver driver) { //Constructor
@@ -34,11 +35,17 @@ WebDriverWait wait = new WebDriverWait(driver, java.time.Duration.ofSeconds(10))
 	}
 	
 	
-	public void click() throws InterruptedException {
+	public void click() {
+		
+		
+		Cart.click();
+		
+	}
+	
+	public void purchase () throws InterruptedException {
 		
 		JavascriptExecutor js =(JavascriptExecutor)driver;
-		Cart.click();
-		Birds_option.click();	
+	    Birds_option.click();	
 		item_for_shop.click();
 		add_to_cart.click();	
 		js.executeScript("window.scrollBy(1000,1000)");
@@ -50,7 +57,15 @@ WebDriverWait wait = new WebDriverWait(driver, java.time.Duration.ofSeconds(10))
 		Thread.sleep(1000);
 		Confirm_button.click();
 		System.out.println(order_status.getText());
-					
 	}
+					
+
+	
+
+	public String display () {
+		
+		return shoppingcartdisplay.getText();
+	}
+
 	
 }

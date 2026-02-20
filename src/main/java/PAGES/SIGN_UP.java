@@ -1,6 +1,9 @@
 package PAGES;
 
 
+import java.sql.Driver;
+
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -12,6 +15,7 @@ public class SIGN_UP {
 	
 	WebDriver driver;
 	WebDriverWait wait = new WebDriverWait(driver, java.time.Duration.ofSeconds(20));
+	
 	
 	
 	
@@ -44,6 +48,7 @@ public class SIGN_UP {
 		PageFactory.initElements(driver, this);
 		
 	}
+	
 	
 	public void  click_sign_up() {
 		
@@ -123,8 +128,7 @@ public class SIGN_UP {
 		
 		Select s= new Select(favourite_category);		
 	    s.selectByVisibleText(name);
-		
-		
+				
 	}
 	
 	public void Enable() {
